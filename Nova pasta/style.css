@@ -1,0 +1,41 @@
+"use strict";
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. Geração Automática de 30 Espaços (Placeholders)
+    const gridContainer = document.getElementById('grid-produtos');
+    const totalCofres = 30;
+
+    for (let i = 1; i <= totalCofres; i++) {
+        const card = document.createElement('div');
+        card.className = 'card-placeholder';
+        // Adiciona um atributo de dados para identificar o slot, se necessário
+        card.setAttribute('data-slot', i); 
+        
+        // Você pode adicionar ícones ou textos sutis dentro do card aqui futuramente
+        // card.textContent = `SLOT ${i}`; 
+
+        gridContainer.appendChild(card);
+    }
+
+    // 2. Animação de Entrada ao Rolar a Tela (Scroll)
+    // Seleciona elementos que devem aparecer ao rolar
+    const animatedElements = document.querySelectorAll('.fade-in-element');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Adiciona a classe que engatilha a animação CSS
+                entry.target.style.opacity = "1"; // Garante que fique visível
+                entry.target.classList.add('fade-in-element'); 
+                observer.unobserve(entry.target); // Para de observar após animar
+            }
+        });
+    }, {
+        threshold: 0.1 // Ativa quando 10% do elemento estiver visível
+    });
+
+    animatedElements.forEach(el => observer.observe(el));
+
+    console.log("LOGGERS Secure Interface: 30 slots gerados. Sistema pronto.");
+});
